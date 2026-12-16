@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LINGUA — Школа китайского языка</title>
+
+<style>
+
+:root {
+
+  --purple: #9276c9;
+
+  --dark: #33264d;
+
+  --light: #f5f0ff;
+
+  --white: #ffffff;
+
+  --text: #514968;
+
+  --muted: #8d849e;
+
+}
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  scroll-behavior: smooth;
+
+}
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  color: var(--text);
+
+  background: #fcfaff;
+
+  line-height: 1.6;
+
+}
+
+button, input, select {
+
+  font: inherit;
+
+}
+
+header {
+
+  background: rgba(255,255,255,.95);
+
+  padding: 18px 7%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
+  box-shadow: 0 2px 15px #33264d10;
+
+}
+
+.logo {
+
+  font-size: 27px;
+
+  font-weight: bold;
+
+  color: var(--purple);
+
+  letter-spacing: 3px;
+
+}
+
+nav {
+
+  display: flex;
+
+  gap: 25px;
+
+  align-items: center;
+
+}
+
+nav a {
+
+  text-decoration: none;
+
+  color: var(--dark);
+
+  font-size: 14px;
+
+  transition: .3s;
+
+}
+
+nav a:hover {
+
+  color: var(--purple);
+
+}
+
+.btn {
+
+  display: inline-block;
+
+  background: var(--purple);
+
+  color: white;
+
+  padding: 13px 25px;
+
+  border-radius: 30px;
+
+  border: none;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.btn:hover {
+
+  background: var(--dark);
+
+  transform: translateY(-2px);
+
+}
+
+.hero {
+
+  padding: 100px 8%;
+
+  min-height: 570px;
+
+  display: flex;
+
+  align-items: center;
+
+  background: linear-gradient(120deg,#f5f0ff,#e9ddff);
+
+  gap: 50px;
+
+}
+
+.hero-content {
+
+  flex: 1;
+
+}
+
+.hero h1 {
+
+  font-size: clamp(36px,5vw,62px);
+
+  color: var(--dark);
+
+  line-height: 1.15;
+
+  margin-bottom: 25px;
+
+}
+
+.hero h1 span {
+
+  color: var(--purple);
+
+}
+
+.hero p {
+
+  font-size: 18px;
+
+  margin-bottom: 30px;
+
+  max-width: 550px;
+
+}
+
+.hero-image {
+
+  flex: 1;
+
+  min-height: 340px;
+
+  border-radius: 30px;
+
+  background: url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=85') center/cover;
+
+  box-shadow: 0 20px 50px #33264d25;
+
+}
+
+section {
+
+  padding: 85px 8%;
+
+  scroll-margin-top: 75px;
+
+}
+
+.section-title {
+
+  text-align: center;
+
+  margin-bottom: 45px;
+
+}
+
+.section-title h2 {
+
+  font-size: 36px;
+
+  color: var(--dark);
+
+  margin-bottom: 12px;
+
+}
+
+.section-title p {
+
+  color: var(--muted);
+
+}
+
+.about {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 50px;
+
+}
+
+.about-text, .about-image {
+
+  flex: 1;
+
+}
+
+.about-image {
+
+  min-height: 320px;
+
+  border-radius: 25px;
+
+  background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85') center/cover;
+
+}
+
+.about-text h2 {
+
+  font-size: 34px;
+
+  color: var(--dark);
+
+  margin-bottom: 20px;
+
+}
+
+.about-text p {
+
+  margin-bottom: 15px;
+
+}
+
+.cards {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+
+  gap: 25px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 22px;
+
+  box-shadow: 0 8px 30px #33264d0d;
+
+  transition: .3s;
+
+  border: 1px solid #eee8f8;
+
+}
+
+.card:hover {
+
+  transform: translateY(-8px);
+
+  box-shadow: 0 15px 35px #9276c925;
+
+}
+
+.card-icon {
+
+  font-size: 35px;
+
+  margin-bottom: 15px;
+
+}
+
+.card h3 {
+
+  color: var(--dark);
+
+  font-size: 21px;
+
+  margin-bottom: 12px;
+
+}
+
+.price {
+
+  color: var(--purple);
+
+  font-size: 23px;
+
+  font-weight: bold;
+
+  margin: 15px 0;
+
+}
+
+.level {
+
+  background: var(--light);
+
+}
+
+.level .card {
+
+  text-align: center;
+
+}
+
+.level-number {
+
+  font-size: 35px;
+
+  font-weight: bold;
+
+  color: var(--purple);
+
+}
+
+.teacher {
+
+  text-align: center;
+
+}
+
+.teacher img {
+
+  width: 110px;
+
+  height: 110px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  margin-bottom: 15px;
+
+}
+
+.teacher h3 {
+
+  margin-bottom: 5px;
+
+}
+
+.test-section {
+
+  background: linear-gradient(120deg,#eee5ff,#f9f5ff);
+
+}
+
+.test-box {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  background: white;
+
+  border-radius: 25px;
+
+  padding: 35px;
+  box-shadow: 0 10px 35px #33264d15;
+
+}
+
+.question {
+
+  font-size: 20px;
+
+  font-weight: bold;
+
+  color: var(--dark);
+
+  margin: 20px 0;
+
+}
+
+.answer {
+
+  display: block;
+
+  padding: 13px;
+
+  margin: 10px 0;
+
+  border: 1px solid #e5dcf3;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: .2s;
+
+}
+
+.answer:hover {
+
+  background: var(--light);
+
+  border-color: var(--purple);
+
+}
+
+.answer input {
+
+  margin-right: 10px;
+
+  accent-color: var(--purple);
+
+}
+
+.result {
+
+  margin-top: 20px;
+
+  font-weight: bold;
+
+  color: var(--purple);
+
+  font-size: 18px;
+
+}
+
+.calculator {
+
+  max-width: 600px;
+
+  margin: auto;
+
+  background: white;
+
+  padding: 35px;
+
+  border-radius: 25px;
+
+  box-shadow: 0 10px 30px #33264d10;
+
+}
+
+.calculator label {
+
+  display: block;
+
+  margin: 15px 0 7px;
+
+  font-weight: bold;
+
+}
+
+.calculator select,
+
+.calculator input {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 1px solid #ddd2ee;
+
+  border-radius: 10px;
+
+  background: white;
+
+  color: var(--text);
+
+}
+
+.total {
+
+  font-size: 28px;
+
+  color: var(--purple);
+
+  font-weight: bold;
+
+  margin: 25px 0;
+
+}
+
+.schedule-table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: white;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+}
+
+.schedule-table th,
+
+.schedule-table td {
+
+  padding: 17px;
+
+  text-align: center;
+
+  border-bottom: 1px solid #eee8f8;
+
+}
+
+.schedule-table th {
+
+  background: var(--purple);
+
+  color: white;
+
+}
+
+.contact {
+
+  background: var(--light);
+
+}
+
+.contact-box {
+
+  max-width: 600px;
+
+  margin: auto;
+
+  padding: 35px;
+
+  border-radius: 25px;
+
+  background: white;
+
+  box-shadow: 0 10px 30px #33264d10;
+
+}
+
+.contact-box input,
+
+.contact-box select {
+
+  width: 100%;
+
+  padding: 14px;
+
+  margin: 10px 0;
+
+  border: 1px solid #e3d9f1;
+
+  border-radius: 10px;
+
+}
+
+.contact-box button {
+
+  width: 100%;
+
+  margin-top: 15px;
+
+}
+
+.faq-item {
+
+  background: white;
+
+  margin-bottom: 12px;
+
+  padding: 20px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 15px #33264d08;
+
+}
+
+.faq-question {
+
+  color: var(--dark);
+
+  font-weight: bold;
+
+  display: flex;
+
+  justify-content: space-between;
+
+}
+
+.faq-answer {
+
+  display: none;
+
+  padding-top: 15px;
+
+  color: var(--muted);
+
+}
+
+.faq-item.active .faq-answer {
+
+  display: block;
+
+}
+
+footer {
+
+  padding: 40px 8%;
+
+  text-align: center;
+
+  background: var(--dark);
+
+  color: white;
+
+}
+
+footer .logo {
+
+  margin-bottom: 10px;
+
+}
+
+footer a {
+
+  color: #e4d7ff;
+
+  text-decoration: none;
+
+  margin: 0 10px;
+
+}
+
+.menu-btn {
+
+  display: none;
+
+  background: none;
+
+  border: none;
+
+  color: var(--dark);
+
+  font-size: 27px;
+
+  cursor: pointer;
+
+}
+
+@media(max-width:850px) {
+
+  nav {
+
+    display: none;
+
+    position: absolute;
+
+    top: 70px;
+
+    left: 0;
+
+    right: 0;
+
+    padding: 25px;
+
+    background: white;
+
+    flex-direction: column;
+
+  }
+
+  nav.open {
+
+    display: flex;
+
+  }
+
+  .menu-btn {
+
+    display: block;
+
+  }
+
+  .hero, .about {
+
+    flex-direction: column;
+
+    text-align: center;
+
+  }
+
+  .hero-image {
+
+    width: 100%;
+
+    min-height: 260px;
+
+  }
+
+  .about-image {
+
+    width: 100%;
+
+  }
+
+  section {
+
+    padding: 65px 6%;
+
+  }
+
+  .schedule-table {
+
+    font-size: 12px;
+
+  }
+
+  .schedule-table th,
+
+  .schedule-table td {
+
+    padding: 9px 5px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">LINGUA</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navigation">
+
+    <a href="#home" onclick="closeMenu()">Главная</a>
+
+    <a href="#about" onclick="closeMenu()">О школе</a>
+
+    <a href="#courses" onclick="closeMenu()">Курсы</a>
+
+    <a href="#levels" onclick="closeMenu()">Уровни</a>
+
+    <a href="#teachers" onclick="closeMenu()">Преподаватели</a>
+
+    <a href="#test" onclick="closeMenu()">Тест</a>
+
+    <a href="#contact" class="btn" onclick="closeMenu()">Записаться</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <h1>Открой для себя <span>китайский язык</span></h1>
+
+    <p>
+      Изучай китайский легко и интересно вместе с LINGUA.
+
+      Современные программы, опытные преподаватели
+
+      и индивидуальный подход к каждому ученику.
+
+    </p>
+
+    <a href="#courses" class="btn">Выбрать курс</a>
+
+    <a href="#about" class="btn" style="background:white;color:#9276c9;margin-left:10px">Подробнее</a>
+
+  </div>
+
+  <div class="hero-image"></div>
+
+</section>
+
+<section id="about">
+
+  <div class="about">
+
+    <div class="about-image"></div>
+
+    <div class="about-text">
+
+      <h2>О нашей школе</h2>
+
+      <p>
+
+        LINGUA — современная школа иностранных языков,
+
+        специализирующаяся на изучении китайского языка.
+
+      </p>
+
+      <p>
+
+        Наша цель — сделать обучение доступным,
+
+        интересным и эффективным для каждого.
+
+      </p>
+
+      <p>
+
+        Мы используем современные методики, интерактивные
+
+        задания и практику разговорной речи.
+
+      </p>
+
+      <a href="#contact" class="btn">Начать обучение</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="courses">
+
+  <div class="section-title">
+
+    <h2>Наши курсы</h2>
+
+    <p>Выбери программу, которая подходит именно тебе</p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="card-icon">🌸</div>
+
+      <h3>Китайский с нуля</h3>
+
+      <p>Изучение иероглифов, произношения, тонов и базовой грамматики.</p>
+
+      <div class="price">4 500 ₽ / мес.</div>
+
+      <a href="#contact" class="btn">Записаться</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon">📚</div>
+
+      <h3>Разговорный китайский</h3>
+
+      <p>Развивай навыки общения и учись свободно выражать свои мысли.</p>
+
+      <div class="price">5 000 ₽ / мес.</div>
+
+      <a href="#contact" class="btn">Записаться</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon">🎓</div>
+
+      <h3>Подготовка к HSK</h3>
+
+      <p>Подготовка к международному экзамену по китайскому языку.</p>
+
+      <div class="price">6 000 ₽ / мес.</div>
+
+      <a href="#contact" class="btn">Записаться</a>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon">💻</div>
+
+      <h3>Индивидуальные занятия</h3>
+
+      <p>Персональная программа с учётом твоих целей и уровня знаний.</p>
+
+      <div class="price">1 000 ₽ / урок</div>
+
+      <a href="#contact" class="btn">Записаться</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="level" id="levels">
+
+  <div class="section-title">
+
+    <h2>Уровни обучения</h2>
+
+    <p>Постепенно двигайся от новичка к уверенному владению языком</p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="level-number">HSK 1</div>
+
+      <h3>Начальный</h3>
+
+      <p>Первые слова, простые фразы и знакомство с языком.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="level-number">HSK 2</div>
+
+      <h3>Базовый</h3>
+
+      <p>Повседневное общение и простые диалоги.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="level-number">HSK 3</div>
+
+      <h3>Средний</h3>
+
+      <p>Общение на знакомые темы и чтение небольших текстов.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="level-number">HSK 4</div>
+
+      <h3>Продвинутый</h3>
+
+      <p>Более сложные разговоры, тексты и грамматика.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="level-number">HSK 5</div>
+
+      <h3>Высокий</h3>
+
+      <p>Понимание сложных материалов и уверенное общение.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="level-number">HSK 6</div>
+
+      <h3>Профессиональный</h3>
+
+      <p>Свободное использование языка в различных ситуациях.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="teachers">
+
+  <div class="section-title">
+
+    <h2>Наши преподаватели</h2>
+
+    <p>Команда, которая поможет достичь твоих целей</p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card teacher">
+
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300" alt="Преподаватель">
+
+      <h3>Анна Иванова</h3>
+
+      <p>Преподаватель китайского языка</p>
+      <p>Опыт работы — 5 лет</p>
+
+    </div>
+
+    <div class="card teacher">
+
+      <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300" alt="Преподаватель">
+
+      <h3>Мария Петрова</h3>
+
+      <p>Специалист по подготовке к HSK</p>
+
+      <p>Опыт работы — 4 года</p>
+
+    </div>
+
+    <div class="card teacher">
+
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" alt="Преподаватель">
+
+      <h3>Дмитрий Смирнов</h3>
+
+      <p>Преподаватель разговорного китайского</p>
+
+      <p>Опыт работы — 6 лет</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="test-section" id="test">
+
+  <div class="section-title">
+
+    <h2>Проверь свой уровень</h2>
+
+    <p>Ответь на вопросы и узнай свой примерный уровень китайского</p>
+
+  </div>
+
+  <div class="test-box">
+
+    <div id="quiz">
+
+      <p>Вопрос 1 из 5</p>
+
+      <div class="question" id="question"></div>
+
+      <div id="answers"></div>
+
+      <button class="btn" onclick="nextQuestion()" id="nextBtn">Следующий вопрос</button>
+
+    </div>
+
+    <div class="result" id="result"></div>
+
+  </div>
+
+</section>
+
+<section id="calculator">
+
+  <div class="section-title">
+
+    <h2>Калькулятор обучения</h2>
+
+    <p>Рассчитай примерную стоимость занятий</p>
+
+  </div>
+
+  <div class="calculator">
+
+    <label>Выбери курс</label>
+
+    <select id="course" onchange="calculate()">
+
+      <option value="4500">Китайский с нуля — 4500 ₽</option>
+
+      <option value="5000">Разговорный китайский — 5000 ₽</option>
+
+      <option value="6000">Подготовка к HSK — 6000 ₽</option>
+
+    </select>
+
+    <label>Количество месяцев</label>
+
+    <input type="number" id="months" min="1" max="12" value="1" onchange="calculate()">
+
+    <label>Формат занятий</label>
+
+    <select id="format" onchange="calculate()">
+
+      <option value="1">Групповой</option>
+
+      <option value="1.5">Индивидуальный (+50%)</option>
+
+    </select>
+
+    <div class="total" id="total">4 500 ₽</div>
+
+    <p>Предварительная стоимость обучения</p>
+
+  </div>
+
+</section>
+
+<section id="schedule">
+
+  <div class="section-title">
+
+    <h2>Расписание занятий</h2>
+
+    <p>Пример расписания учебной недели</p>
+
+  </div>
+
+  <table class="schedule-table">
+
+    <tr>
+
+      <th>День</th>
+
+      <th>Время</th>
+
+      <th>Курс</th>
+
+    </tr>
+
+    <tr>
+
+      <td>Понедельник</td>
+
+      <td>16:00</td>
+
+      <td>HSK 1</td>
+
+    </tr>
+
+    <tr>
+
+      <td>Вторник</td>
+
+      <td>18:00</td>
+
+      <td>Разговорный</td>
+
+    </tr>
+
+    <tr>
+
+      <td>Среда</td>
+
+      <td>16:00</td>
+
+      <td>HSK 2</td>
+
+    </tr>
+
+    <tr>
+
+      <td>Четверг</td>
+
+      <td>18:00</td>
+
+      <td>Подготовка к HSK</td>
+
+    </tr>
+
+    <tr>
+
+      <td>Суббота</td>
+
+      <td>12:00</td>
+
+      <td>Китайский с нуля</td>
+
+    </tr>
+
+  </table>
+
+</section>
+
+<section id="faq">
+
+  <div class="section-title">
+
+    <h2>Часто задаваемые вопросы</h2>
+
+    <p>Ответы на популярные вопросы учеников</p>
+
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+
+    <div class="faq-question">
+
+      Можно ли начать изучать китайский с нуля?
+
+      <span>＋</span>
+
+    </div>
+
+    <div class="faq-answer">
+
+      Конечно! Наши программы подходят даже тем, кто никогда не изучал китайский язык.
+
+    </div>
+
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+
+    <div class="faq-question">
+
+      Сколько длится одно занятие?
+
+      <span>＋</span>
+
+    </div>
+
+    <div class="faq-answer">
+
+      Стандартное занятие длится 60 минут.
+
+    </div>
+
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+
+    <div class="faq-question">
+
+      Можно ли заниматься онлайн?
+
+      <span>＋</span>
+
+    </div>
+
+    <div class="faq-answer">
+
+      Да, занятия можно проводить дистанционно.
+
+    </div>
+
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+
+    <div class="faq-question">
+
+      Нужны ли учебники?
+
+      <span>＋</span>
+
+    </div>
+
+    <div class="faq-answer">
+
+      Все необходимые учебные материалы предоставляет школа.
+
+    </div>
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+  <div class="section-title">
+
+    <h2>Запишись на обучение</h2>
+
+    <p>Оставь заявку, и мы свяжемся с тобой</p>
+
+  </div>
+
+  <form class="contact-box" onsubmit="sendForm(event)">
+
+    <input type="text" id="name" placeholder="Твоё имя" required>
+
+    <input type="tel" id="phone" placeholder="Номер телефона" required>
+
+    <input type="email" id="email" placeholder="Электронная почта" required>
+
+    <select id="interest">
+
+      <option>Китайский с нуля</option>
+
+      <option>Разговорный китайский</option>
+
+      <option>Подготовка к HSK</option>
+
+      <option>Индивидуальные занятия</option>
+
+    </select>
+
+    <button class="btn" type="submit">Отправить заявку</button>
+
+    <p id="formMessage" class="result"></p>
+
+  </form>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="logo">LINGUA</div>
+
+  <p>Твой путь к новым знаниям начинается здесь.</p>
+
+  <br>
+
+  <a href="#home">Главная</a>
+
+  <a href="#courses">Курсы</a>
+
+  <a href="#teachers">Преподаватели</a>
+
+  <a href="#contact">Контакты</a>
+
+  <br><br>
+
+  <p>© 2026 LINGUA. Все права защищены.</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+
+  document.getElementById("navigation").classList.toggle("open");
+
+}
+
+function closeMenu() {
+
+  document.getElementById("navigation").classList.remove("open");
+
+}
+
+const questions = [
+
+  {
+
+    q: "Что означает 你好?",
+
+    a: ["Спасибо", "Привет", "До свидания"],
+
+    correct: 1
+
+  },
+
+  {
+
+    q: "Как переводится 谢谢?",
+
+    a: ["Спасибо", "Пожалуйста", "Здравствуйте"],
+
+    correct: 0
+
+  },
+
+  {
+
+    q: "Что означает 我是学生?",
+
+    a: ["Я учитель", "Я студент", "Я дома"],
+
+    correct: 1
+
+  },
+
+  {
+
+    q: "Как переводится 水?",
+
+    a: ["Огонь", "Вода", "Земля"],
+
+    correct: 1
+
+  },
+
+  {
+
+    q: "Что означает 今天?",
+
+    a: ["Сегодня", "Завтра", "Вчера"],
+
+    correct: 0
+
+  }
+
+];
+
+let current = 0;
+
+let score = 0;
+
+function showQuestion() {
+
+  const q = questions[current];
+
+  document.querySelector("#quiz p").textContent =
+
+    "Вопрос " + (current + 1) + " из " + questions.length;
+
+  document.getElementById("question").textContent = q.q;
+
+  document.getElementById("answers").innerHTML =
+
+    q.a.map((answer, index) =>
+
+      `<label class="answer">
+
+        <input type="radio" name="answer" value="${index}">
+
+        ${answer}
+
+      </label>`
+
+    ).join("");
+
+  document.getElementById("nextBtn").textContent =
+
+    current === questions.length - 1 ? "Узнать результат" : "Следующий вопрос";
+
+}
+
+function nextQuestion() {
+
+  const selected = document.querySelector('input[name="answer"]:checked');
+
+  if (!selected) {
+
+    alert("Выбери один вариант ответа!");
+
+    return;
+
+  }
+
+  if (Number(selected.value) === questions[current].correct) {
+
+    score++;
+
+  }
+
+  current++;
+
+  if (current < questions.length) {
+
+    showQuestion();
+
+  } else {
+
+    document.getElementById("quiz").style.display = "none";
+
+    let level = score <= 1 ? "Начальный уровень" :
+
+                score <= 3 ? "Базовый уровень" : "Хороший начальный уровень";
+
+    document.getElementById("result").innerHTML =
+
+      "Твой результат: " + score + " из 5.<br>" +
+
+      level + "<br>Рекомендуем записаться на пробное занятие!";
+
+  }
+
+}
+
+showQuestion();
+
+function calculate() {
+
+  let price = Number(document.getElementById("course").value);
+
+  let months = Math.max(1, Math.min(12,
+
+    Number(document.getElementById("months").value) || 1));
+
+  let format = Number(document.getElementById("format").value);
+
+  let total = price * months * format;
+
+  document.getElementById("total").textContent =
+
+    total.toLocaleString("ru-RU") + " ₽";
+
+}
+
+calculate();
+
+function toggleFaq(element) {
+
+  element.classList.toggle("active");
+
+  let symbol = element.querySelector(".faq-question span");
+
+  symbol.textContent = element.classList.contains("active") ? "−" : "＋";
+
+}
+
+function sendForm(event) {
+
+  event.preventDefault();
+
+  let name = document.getElementById("name").value;
+
+  document.getElementById("formMessage").textContent =
+    "Спасибо, " + name + "! Заявка заполнена. Мы скоро с тобой свяжемся.";
+
+  event.target.reset();
+
+}
+
+</script>
+
+</body>
+
+</html>
