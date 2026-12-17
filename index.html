@@ -695,9 +695,31 @@ footer a {
       <option>Индивидуальные занятия</option>
     </select>
 
-    <button class="btn" type="submit">Отправить заявку</button>
-    <p id="formMessage" class="result"></p>
-  </form>
+    <form action="https://formsubmit.co/namlanabadmaeva80@gmail.com" method="POST">
+
+  <input type="hidden" name="_subject" value="Новая заявка с сайта LINGUA">
+  <input type="hidden" name="_template" value="table">
+
+  <label>Твоё имя</label>
+  <input type="text" name="name" placeholder="Введите имя" required>
+
+  <label>Номер телефона</label>
+  <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+  <label>Выбери курс</label>
+  <select name="course" required>
+    <option value="">Выбери программу</option>
+    <option>Китайский с нуля</option>
+    <option>Разговорный китайский</option>
+    <option>Подготовка к HSK</option>
+  </select>
+
+  <label>Комментарий</label>
+  <textarea name="comment" rows="4" placeholder="Напиши свой вопрос..."></textarea>
+
+  <button class="btn" type="submit">Отправить заявку</button>
+</form>
+
 </section>
 
 </main>
